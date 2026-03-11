@@ -10,12 +10,6 @@ import PIL
 from PIL import Image
 from torch.utils.data import DataLoader, DistributedSampler
 from torchvision.datasets.imagenet import (
-    META_FILE,
-    check_integrity,
-    load_meta_file,
-    parse_devkit_archive,
-    parse_train_archive,
-    parse_val_archive,
     verify_str_arg,
 )
 
@@ -66,22 +60,11 @@ class ImageNet(torchvision.datasets.ImageFolder):
         root = self.root = os.path.expanduser(root)
         self.split = verify_str_arg(split, "split", ("train", "val", "custom"))
 
-        self.parse_archives()
-
-        try:
-            wnid_to_classes = load_meta_file(self.root)[0]
-        except Exception:
-            wnid_to_classes = load_meta_file(meta_root)[0]
-
         super(ImageNet, self).__init__(self.split_folder, **kwargs)
         self.root = root
 
         self.wnids = self.classes
         self.wnid_to_idx = self.class_to_idx
-        self.classes = [wnid_to_classes[wnid] for wnid in self.wnids]
-        self.class_to_idx = {
-            cls: idx for idx, clss in enumerate(self.classes) for cls in clss
-        }
 
         if len(subset_txt) > 0:
             with open(subset_txt, "r") as f:
@@ -123,19 +106,6 @@ class ImageNet(torchvision.datasets.ImageFolder):
                     samples.append(sample)
             self.samples = samples
             self.targets = [s[1] for s in self.samples]
-
-    def parse_archives(self) -> None:
-        if not check_integrity(os.path.join(self.root, META_FILE)):
-            try:
-                parse_devkit_archive(self.root)
-            except Exception:
-                pass
-
-        if not os.path.isdir(self.split_folder):
-            if self.split == "train":
-                parse_train_archive(self.root)
-            elif self.split == "val":
-                parse_val_archive(self.root)
 
     def __getitem__(self, index: int) -> Tuple[Any, Any, Any]:
         """
@@ -211,6 +181,10 @@ def get_imagenet_dataset(
         )
     else:
         raise ValueError(f"Transform {transform} does not exist.")
+
+    print("root:", root)
+    print("meta_root:", meta_root)
+    print("split:", split)
     dset = ImageNet(
         root=root,
         split=split,

@@ -1,9 +1,9 @@
 # Copyright (c) 2023, NVIDIA CORPORATION.  All rights reserved
 
 name: "ImageNet_256x256"
-root: "/extra/ucibdl0/shared/data/ilsvrc2012/pro/"
+root: "/Data/data-oc-guidance/" # TODO: mention this in the readme as path of the meta file, that should be defined 
 split: "val"
 image_size: 256
 channels: 3
 transform: "diffusion"
-subset_txt: "misc/sr3_top1k.txt"  
+subset_txt: "misc/sr3_single.txt"

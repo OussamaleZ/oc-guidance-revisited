@@ -1,11 +1,11 @@
-exp_root="TODO" #the root and the exp_name.
+exp_root=/Data/exp-oc-guidance/ #the root and the exp_name.
 ROOT_DIR=$(pwd)
-ckpt_root=${ROOT_DIR}/ckpts
+ckpt_root=/Data/data-env-guidance/
 save_deg=True
 save_ori=True
 overwrite=True
-smoke_test=200 # Controls the number of batches generated
-batch_size=5
+smoke_test=1 # Controls the number of batches generated
+batch_size=1
 
 ## Dataset and Model Params ##
 config_name=imagenet256_uncond #dataset

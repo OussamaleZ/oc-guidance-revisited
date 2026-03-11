@@ -1039,6 +1039,7 @@ class NonlinearBlurOperator(NonLinearOperator, H_functions):
             opt = opt["KernelWizard"]
             model_path = cfg.deg.pretrained_model_path
 
+            print("Expected model path:", model_path)
             assert os.path.exists(
                 model_path
             ), f"Pretrained model {model_path.split('/')[0]} does not exist."
