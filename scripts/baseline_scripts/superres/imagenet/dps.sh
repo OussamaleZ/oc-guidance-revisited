@@ -26,7 +26,7 @@ t_end=1000
 difussion_steps=1000
 grad_term_weight=1.0
 
-exp_root="./runtime_exps/${algo_name}/${dataset_name}"  # Root and experiment name
+exp_root="${DATA_ROOT}/outputs/imagenet/superres/baselines/${algo_name}"  # Root and experiment name
 samples_root=\"task=${deg_file}_eta=${eta}_grad-term-weight=${grad_term_weight}_t-end=${t_end}_steps=${difussion_steps}\"
 exp_name=\"exp\"
 

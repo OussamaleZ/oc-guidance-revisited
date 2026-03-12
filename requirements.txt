@@ -30,3 +30,4 @@ triton==3.2.0
 urllib3==1.26.17
 wandb==0.19.9
 zipp==3.21.0
+datasets==4.6.1

@@ -1,5 +1,5 @@
 # Experiment Parameters
-exp_root=/home/pandeyk1/coc_results/imagenet/random_in2/baselines/ddrm #the root and the exp_name.
+exp_root=${DATA_ROOT}/outputs/imagenet/random_inp/baselines/ddrm #the root and the exp_name.
 ROOT_DIR=$(pwd)
 ckpt_root=${ROOT_DIR}/ckpts
 save_deg=True
@@ -25,6 +25,8 @@ sigma_y=0.005
 
 ### Tunable params ###
 algo_name=ddrm
+eta=0.85   # MODIFIED (was missing; paper B.2.2: η=0.85 for all linear inverse problems)
+eta_b=1.0  # MODIFIED (was missing; paper B.2.2: η_b=1.0)
 t_start=0
 t_end=1000
 difussion_steps=20
@@ -41,6 +43,8 @@ python main.py \
     diffusion=ddpm \
     classifier=none \
     algo=${algo_name} \
+    algo.eta=$eta \
+    algo.eta_b=$eta_b \
     algo.sigma_y=${sigma_y} \
     deg=${deg_file} \
     deg.mask_prob=$mask_prob \

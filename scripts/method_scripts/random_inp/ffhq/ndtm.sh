@@ -1,4 +1,4 @@
-exp_root=/home/pandeyk1/coc_results/ffhq/random_in2/sota1k/
+exp_root=${DATA_ROOT}/exps/ffhq/random_in2/sota1k/
 ROOT_DIR=$(pwd)
 ckpt_root=${ROOT_DIR}/ckpts
 save_deg=True

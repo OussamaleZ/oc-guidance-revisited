@@ -1,7 +1,7 @@
 # Copyright (c) 2023, NVIDIA CORPORATION.  All rights reserved
 
 name: "FFHQ_256x256"
-root: "/extra/ucibdl1/shared/data/ffhq_lmdb"
+root: "${oc.env:DATA_ROOT}/datasets/ffhq_lmdb"
 split: "val"
 image_size: 256
 channels: 3

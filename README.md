@@ -54,6 +54,18 @@ conda activate <env_name>
 pip install -r requirements.txt
 ```
 
+## Steps to run the code:
+
+1- Run generate meta and specify the meta path
+2- Download checkpoints and specify the ckpts path
+3- Download data (imagenet of FFHQ) and specify their paths: download val imagenet from hugging face:
+```
+pip install huggingface_hub
+huggingface-cli login
+huggingface-cli download --repo-type dataset ILSVRC/imagenet-1k ILSVRC2012_img_val.tar --local-dir (your_data_path)
+```
+4-
+
 ## 📦 Pretrained Checkpoints and Dataset
 
 In this work, we use:

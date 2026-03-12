@@ -44,7 +44,7 @@ def main(cfg: DictConfig):
     dist.barrier()
 
 
-@hydra.main(version_base="1.2", config_path="_configs", config_name="inception_score")
+@hydra.main(version_base="1.2", config_path="../_configs", config_name="inception_score")
 def main_dist(cfg: DictConfig):
     cwd = HydraConfig.get().runtime.output_dir
 

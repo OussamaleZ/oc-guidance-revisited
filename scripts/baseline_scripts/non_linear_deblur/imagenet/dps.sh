@@ -1,5 +1,5 @@
 # Experiment Parameters
-exp_root=/home/pandeyk1/coc_results/imagenet/nl_deblur/baselines/dps #the root and the exp_name.
+exp_root=${DATA_ROOT}/outputs/imagenet/non_linear_deblur/baselines/dps #the root and the exp_name.
 ROOT_DIR=$(pwd)
 ckpt_root=${ROOT_DIR}/ckpts
 save_deg=True

@@ -1,0 +1,7 @@
+# Redirect Hydra run logs to DATA_ROOT/outputs/hydra_logs instead of ./outputs/
+# Falls back to ./outputs/ if DATA_ROOT is not set.
+run:
+  dir: ${oc.env:DATA_ROOT,outputs}/hydra_logs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+sweep:
+  dir: ${oc.env:DATA_ROOT,outputs}/hydra_logs/multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  subdir: ${hydra.job.num}
