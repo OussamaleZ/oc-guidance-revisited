@@ -1,4 +1,4 @@
-exp_root=/home/pandeyk1/coc_results/ffhq/sr4/dtm/sota1k/ #the root and the exp_name.
+exp_root=${DATA_ROOT}/exps/ffhq/sr4/dtm/sota1k/ #the root and the exp_name.
 ROOT_DIR=$(pwd)
 ckpt_root=${ROOT_DIR}/ckpts
 save_deg=True

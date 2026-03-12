@@ -1040,6 +1040,21 @@ class NonlinearBlurOperator(NonLinearOperator, H_functions):
             model_path = cfg.deg.pretrained_model_path
 
             print("Expected model path:", model_path)
+            if not os.path.exists(model_path):
+                GOPRO_wVAE_ID = "1vRoDpIsrTRYZKsOMPNbPcMtFDpCT6Foy"
+                GOPRO_wVAE_URL = f"https://drive.google.com/file/d/{GOPRO_wVAE_ID}/view"
+                print(f"Pretrained model not found at {model_path}. Attempting download...")
+                import gdown
+                os.makedirs(os.path.dirname(model_path), exist_ok=True)
+                try:
+                    gdown.download(GOPRO_wVAE_URL, model_path, fuzzy=True)
+                except Exception as e:
+                    raise RuntimeError(
+                        f"Auto-download of GOPRO_wVAE.pth failed ({e}).\n"
+                        f"Please download it manually from:\n"
+                        f"  {GOPRO_wVAE_URL}\n"
+                        f"and place it at: {os.path.abspath(model_path)}"
+                    ) from None
             assert os.path.exists(
                 model_path
             ), f"Pretrained model {model_path.split('/')[0]} does not exist."

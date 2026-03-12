@@ -1,6 +1,6 @@
-exp_root=/Data/exp-oc-guidance/ #the root and the exp_name.
+exp_root=${DATA_ROOT}/exps #the root and the exp_name.
 ROOT_DIR=$(pwd)
-ckpt_root=/Data/data-env-guidance/
+ckpt_root=${DATA_ROOT}/ckpts
 save_deg=True
 save_ori=True
 overwrite=True

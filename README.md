@@ -64,7 +64,7 @@ pip install huggingface_hub
 huggingface-cli login
 huggingface-cli download --repo-type dataset ILSVRC/imagenet-1k ILSVRC2012_img_val.tar --local-dir (your_data_path)
 ```
-4- 
+4-
 
 ## 📦 Pretrained Checkpoints and Dataset
 

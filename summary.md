@@ -110,33 +110,98 @@ pip install -r requirements.txt
 
 ## Running Experiments
 
-### 1. Generate metadata
+### 1. Set environment variables
+
+All scripts and dataset configs read paths from a single environment variable. Set it once (or add to `~/.bashrc`):
 
 ```bash
-python generate_meta.py   # update meta_path in config accordingly
+export DATA_ROOT=/Data/data-oc-guidance
 ```
+
+| Path | Used for |
+|---|---|
+| `$DATA_ROOT/datasets/` | Dataset files |
+| `$DATA_ROOT/ckpts/` | Pretrained checkpoints |
+| `$DATA_ROOT/exps/<task>/...` | Experiment outputs |
 
 ### 2. Download checkpoints
 
-| Dataset | Source |
-|---|---|
-| ImageNet 256×256 (unconditional) | [ADM](https://github.com/openai/guided-diffusion) |
-| FFHQ 256×256 (unconditional) | [DPS](https://github.com/DPS2022/diffusion-posterior-sampling) |
+**ImageNet 256×256 (unconditional)** — ADM:
 
-Place checkpoints under `ckpts/imagenet/model.pt` and `ckpts/ffhq/model.pt` (or update `exp.ckpt_root`).
+```bash
+mkdir -p $DATA_ROOT/ckpts/imagenet && \
+wget -O $DATA_ROOT/ckpts/imagenet/model.pt \
+    https://openaipublic.blob.core.windows.net/diffusion/jul-2021/256x256_diffusion_uncond.pt
+```
+
+**FFHQ 256×256 (unconditional)** — DPS:
+
+```bash
+pip install gdown
+mkdir -p $DATA_ROOT/ckpts/ffhq && \
+gdown 1BGwhRWUoguF-D8wlZ65tf227gp3cDUDh -O $DATA_ROOT/ckpts/ffhq/model.pt
+```
 
 ### 3. Download data
 
+**ImageNet** (via HuggingFace parquet shards):
+
+The dataset is downloaded as HuggingFace parquet shards (e.g. via `huggingface-cli` or the `datasets` library).
+The repo requires a standard `torchvision.datasets.ImageFolder` layout, so convert after downloading:
+
 ```bash
-pip install huggingface_hub
+# 1. Download parquet shards (requires HuggingFace access)
+pip install huggingface_hub pyarrow
 huggingface-cli login
 huggingface-cli download --repo-type dataset ILSVRC/imagenet-1k \
-    ILSVRC2012_img_val.tar --local-dir <your_data_path>
+    --local-dir $DATA_ROOT/datasets/imagenet_parquet/
+
+# 2. Convert parquet shards → image folder layout
+#    val only (recommended for inference; ~50k images, ~14 shards)
+python utils/parquet_to_imagefolder.py \
+    --parquet_dir $DATA_ROOT/datasets/imagenet_parquet \
+    --out_dir $DATA_ROOT/datasets \
+    --splits val \
+    --workers 8
+
+#    add --splits val train to also unpack the full training set (~1.28M images)
+```
+
+This produces:
+```
+$DATA_ROOT/datasets/
+    val/
+        n01440764/
+            ILSVRC2012_val_00000293.JPEG
+            ...
+        n01443537/
+            ...
+    train/        # only if train split was requested
+        ...
 ```
 
 Image lists used in the paper are in `misc/`:
 - `sr3_top1k.txt` — 1000 ImageNet images (all tasks except BID)
 - `sr3_top100.txt` — 100 ImageNet images (BID only)
+
+**FFHQ** (1024×1024 PNGs, resized to 256×256 at LMDB creation time):
+
+```bash
+mkdir -p $DATA_ROOT/datasets/ffhq && \
+gdown 1WvlAIvuochQn_L_f9p3OdFdTiSLlnnhv -O $DATA_ROOT/datasets/ffhq/images1024x1024.zip && \
+unzip $DATA_ROOT/datasets/ffhq/images1024x1024.zip -d $DATA_ROOT/datasets/ffhq/
+```
+
+Then convert to LMDB (resizes to 256×256 internally):
+
+```bash
+python utils/create_ffhq_lmdb.py \
+    --ffhq_img_path $DATA_ROOT/datasets/ffhq/images1024x1024 \
+    --ffhq_lmdb_path $DATA_ROOT/datasets/ffhq_lmdb \
+    --split validation
+```
+
+Update `_configs/dataset/ffhq256_val.yaml` → `root: $DATA_ROOT/datasets/ffhq_lmdb`.
 
 ### 4. Run inference
 

@@ -1,9 +1,9 @@
 # Copyright (c) 2023, NVIDIA CORPORATION.  All rights reserved
 
 name: "ImageNet_256x256"
-root: "/Data/data-oc-guidance/" # TODO: mention this in the readme as path of the meta file, that should be defined 
+root: "${oc.env:DATA_ROOT}/datasets/"
 split: "val"
 image_size: 256
 channels: 3
 transform: "diffusion"
-subset_txt: "misc/sr3_single.txt"
+subset_txt: "misc/sr3_top1k.txt"

@@ -1,7 +1,6 @@
-# exp_root=/home/pandeyk1/coc_results/imagenet/random_in2/sota1k/
-exp_root="test_before_push"
+exp_root=${DATA_ROOT}/exps/imagenet
 ROOT_DIR=$(pwd)
-ckpt_root=${ROOT_DIR}/ckpts
+ckpt_root=${DATA_ROOT}/ckpts
 save_deg=True
 save_ori=True
 overwrite=True

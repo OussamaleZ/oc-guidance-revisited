@@ -1,5 +1,5 @@
 # Experiment Parameters
-exp_root=/home/pandeyk1/coc_results/ffhq/random_in2/baselines/ddrm #the root and the exp_name.
+exp_root=${DATA_ROOT}/exps/ffhq/random_in2/baselines/ddrm #the root and the exp_name.
 ROOT_DIR=$(pwd)
 ckpt_root=${ROOT_DIR}/ckpts
 save_deg=True
