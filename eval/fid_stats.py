@@ -245,7 +245,7 @@ def main(cfg: DictConfig):
     dist.barrier()
 
 
-@hydra.main(version_base="1.2", config_path="_configs", config_name="fid_stats")
+@hydra.main(version_base="1.2", config_path="../_configs", config_name="fid_stats")
 def main_dist(cfg: DictConfig):
     cwd = HydraConfig.get().runtime.output_dir
 

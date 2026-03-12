@@ -1,5 +1,5 @@
 # Experiment Parameters
-exp_root=${DATA_ROOT}/exps/imagenet/random_in2/baselines/dps/ #the root and the exp_name.
+exp_root=${DATA_ROOT}/outputs/imagenet/random_inp/baselines/dps #the root and the exp_name.
 ROOT_DIR=$(pwd)
 ckpt_root=${ROOT_DIR}/ckpts
 save_deg=True

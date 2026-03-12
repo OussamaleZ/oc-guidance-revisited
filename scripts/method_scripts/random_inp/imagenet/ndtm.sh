@@ -1,4 +1,4 @@
-exp_root=${DATA_ROOT}/exps/imagenet
+exp_root=${DATA_ROOT}/outputs/imagenet
 ROOT_DIR=$(pwd)
 ckpt_root=${DATA_ROOT}/ckpts
 save_deg=True

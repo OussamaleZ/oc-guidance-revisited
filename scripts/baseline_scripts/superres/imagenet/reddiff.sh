@@ -29,7 +29,7 @@ difussion_steps=50
 grad_term_weight=0.4
 denoise_term_weight="linear"
 
-exp_root="./runtime_exps/${algo_name}/${dataset_name}"  # Root and experiment name
+exp_root="${DATA_ROOT}/outputs/imagenet/superres/baselines/${algo_name}"  # Root and experiment name
 samples_root=\"task=${deg_file}_lr=${lr}_eta=${eta}_sigma-x0=${sigma_x0}_grad-term-weight=${grad_term_weight}_t-end=${t_end}_steps=${difussion_steps}_denoise-term-weight=${denoise_term_weight}\"
 exp_name=\"exp\"
 

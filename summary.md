@@ -106,6 +106,12 @@ conda create -n oc-guidance python=3.11 && conda activate oc-guidance
 pip install -r requirements.txt
 ```
 
+**Note:** `cleanfid` (used by `eval/fid_stats.py` and `eval/fid.py`) is not on PyPI — install from source using the **env's pip**, not the system one:
+
+```bash
+/Data/env-oc-guidance/bin/pip install git+https://github.com/GaParmar/clean-fid.git
+```
+
 ---
 
 ## Running Experiments
@@ -122,7 +128,7 @@ export DATA_ROOT=/Data/data-oc-guidance
 |---|---|
 | `$DATA_ROOT/datasets/` | Dataset files |
 | `$DATA_ROOT/ckpts/` | Pretrained checkpoints |
-| `$DATA_ROOT/exps/<task>/...` | Experiment outputs |
+| `$DATA_ROOT/outputs/<task>/...` | Experiment outputs |
 
 ### 2. Download checkpoints
 
@@ -203,7 +209,23 @@ python utils/create_ffhq_lmdb.py \
 
 Update `_configs/dataset/ffhq256_val.yaml` → `root: $DATA_ROOT/datasets/ffhq_lmdb`.
 
-### 4. Run inference
+### 4. Reproduce paper results (ImageNet)
+
+To run all ImageNet experiments from the paper (NDTM + DDRM + DPS + RED-Diff across all three tasks) and collect metrics into a single CSV:
+
+```bash
+DATA_ROOT=/Data/data-oc-guidance bash scripts/reproduce_paper/imagenet.sh
+```
+
+Results are written to `$DATA_ROOT/outputs/imagenet/reproduce/paper_results/imagenet_paper_results.csv`.
+
+Optional overrides:
+```bash
+SMOKE_TEST=1  # Run only 1 batch per experiment (quick sanity check)
+NUM_GPUS=4    # GPUs per experiment (default: 1)
+```
+
+### 5. Run inference
 
 Using a pre-made script (recommended):
 ```bash

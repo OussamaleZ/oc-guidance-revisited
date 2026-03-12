@@ -1,3 +1,4 @@
 defaults:
   - __self__
   - ffhq256_uncond
+  - override hydra/output: data_root

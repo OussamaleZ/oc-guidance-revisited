@@ -15,7 +15,7 @@ loader=imagenet256_ddrm  # imagenet256_ddrmpp for imagenet
 ### Tunable params ###
 #task specific
 deg_file=superres # Options: superres, non-linear_deblur, bid_motion_deblur, bid_gaussian_deblur
-factor=8  # NOTE: Keep only if deg_file=superres
+factor=4  # NOTE: Keep only if deg_file=superres  # MODIFIED (was 8, paper Table reports 4x SR)
 sigma_y=0.005
 
 #algo specific
@@ -26,7 +26,7 @@ t_start=0
 t_end=1000
 difussion_steps=20
 
-exp_root="./extras/${algo_name}/${dataset_name}"  # Root and experiment name
+exp_root="${DATA_ROOT}/outputs/imagenet/superres/baselines/${algo_name}"  # Root and experiment name
 samples_root=\"task=${deg_file}_eta=${eta}_eta-b=${eta_b}_t-end=${t_end}_steps=${difussion_steps}\"
 exp_name=\"exp\"
 
