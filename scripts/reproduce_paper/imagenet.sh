@@ -2,7 +2,7 @@
 # Reproduce ImageNet paper experiments (ICML 2025).
 #
 # Runs all tasks (super-resolution x4, random inpainting, non-linear deblurring)
-# for all applicable methods (NDTM, DDRM, DPS, RED-Diff) and computes
+# for NDTM, DDRM, and RED-Diff (DPS excluded) and computes
 # PSNR, SSIM, LPIPS, MS-SSIM, FID, KID, and wall-clock time per experiment.
 #
 # Prerequisites:
@@ -52,7 +52,7 @@ mkdir -p "$results_dir"
 OUTPUT_CSV="${results_dir}/imagenet_paper_results.csv"
 
 # Controllable overrides (can be set as env vars before calling this script)
-smoke_test=${SMOKE_TEST:-0}      # 0 = full run; >0 = quick sanity test
+smoke_test=${SMOKE_TEST:-99999}   # 99999 = run all; set SMOKE_TEST=1 for quick sanity test
 num_gpus=${NUM_GPUS:-1}
 num_workers=${NUM_WORKERS:-2}
 batch_size=1
@@ -193,7 +193,6 @@ echo "#  Task: Super-Resolution x4                                              
 echo "##############################################################################"
 run_script "ndtm_superres"    scripts/method_scripts/superres/imagenet/ndtm.sh      "${exp_root}/superres/ndtm"
 run_script "ddrm_superres"    scripts/baseline_scripts/superres/imagenet/ddrm.sh    "${exp_root}/superres/ddrm"
-run_script "dps_superres"     scripts/baseline_scripts/superres/imagenet/dps.sh     "${exp_root}/superres/dps"
 run_script "reddiff_superres" scripts/baseline_scripts/superres/imagenet/reddiff.sh "${exp_root}/superres/reddiff"
 
 echo ""
@@ -202,7 +201,6 @@ echo "#  Task: Random Inpainting (mask_prob=0.9)                                
 echo "##############################################################################"
 run_script "ndtm_random_inp"    scripts/method_scripts/random_inp/imagenet/ndtm.sh      "${exp_root}/random_inp/ndtm"
 run_script "ddrm_random_inp"    scripts/baseline_scripts/random_inp/imagenet/ddrm.sh    "${exp_root}/random_inp/ddrm"
-run_script "dps_random_inp"     scripts/baseline_scripts/random_inp/imagenet/dps.sh     "${exp_root}/random_inp/dps"
 run_script "reddiff_random_inp" scripts/baseline_scripts/random_inp/imagenet/reddiff.sh "${exp_root}/random_inp/reddiff"
 
 echo ""
@@ -210,7 +208,6 @@ echo "##########################################################################
 echo "#  Task: Non-Linear Deblurring  (DDRM not applicable)                         #"
 echo "##############################################################################"
 run_script "ndtm_non_linear_deblur"    scripts/method_scripts/non_linear_deblur/imagenet/ndtm.sh      "${exp_root}/non_linear_deblur/ndtm"
-run_script "dps_non_linear_deblur"     scripts/baseline_scripts/non_linear_deblur/imagenet/dps.sh     "${exp_root}/non_linear_deblur/dps"
 run_script "reddiff_non_linear_deblur" scripts/baseline_scripts/non_linear_deblur/imagenet/reddiff.sh "${exp_root}/non_linear_deblur/reddiff"
 
 ##############################################################################

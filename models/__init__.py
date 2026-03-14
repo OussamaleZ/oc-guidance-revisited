@@ -13,13 +13,13 @@ def build_model(cfg):
     map_location = {"cuda:0": f"cuda:{dist.get_rank()}"}
     model_ckpt = ckpt_path_adm(cfg.model.ckpt, cfg)
     logger.info(f"Loading model from {model_ckpt}..")
-    model.load_state_dict(torch.load(model_ckpt, map_location=map_location))
+    model.load_state_dict(torch.load(model_ckpt, map_location=map_location, weights_only=False))
     classifier = call(cfg.classifier)
 
     if getattr(cfg.classifier, "ckpt", None):
         classifier_ckpt = ckpt_path_adm(cfg.classifier.ckpt, cfg)
         logger.info(f"Loading classifier from {classifier_ckpt}..")
-        classifier.load_state_dict(torch.load(classifier_ckpt, map_location=map_location))
+        classifier.load_state_dict(torch.load(classifier_ckpt, map_location=map_location, weights_only=False))
     if classifier is not None:
         classifier.cuda(dist.get_rank())
         classifier = DDP(classifier, device_ids=[dist.get_rank()], output_device=[dist.get_rank()],)
