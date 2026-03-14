@@ -189,6 +189,7 @@ compute_sample_fid_stats() {
         dataset.root="${fid_root}" \
         dataset.split=custom \
         dataset.transform=identity \
+        'dataset.subset_txt=""' \
         save_path=${exp_key} \
         mean_std_stats=False \
         dist.port=$(( 8000 + RANDOM % 1000 )) \

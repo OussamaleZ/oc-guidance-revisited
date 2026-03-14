@@ -3,11 +3,6 @@
 **Paper:** [arXiv 2502.03686](https://arxiv.org/abs/2502.03686) — ICML 2025
 **Authors:** Kushagra Pandey\*, Farrin Marouf Sofian\*, Felix Draxler, Theofanis Karaletsos, Stephan Mandt
 
----
-## To-do list:
-- [ ] task 1
-- [x] 
-- 
 ## Core Idea
 
 Standard guided diffusion methods modify the score function at each denoising step using gradients from a likelihood/measurement term. This works well for linear inverse problems but struggles with **non-linear degradations** (e.g., motion blur, JPEG compression) because the gradient signal through the non-linear operator becomes unreliable or expensive.
