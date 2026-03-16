@@ -1,0 +1,6 @@
+name: "large_inp"
+mask_frac: 0.9   # fraction of pixels masked by the center box
+mask_count: 1000  # number of (identical) masks pre-allocated; used by set_indices(idx % mask_count)
+noise:
+  name: "gaussian"
+  sigma: 0.01

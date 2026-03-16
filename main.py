@@ -187,8 +187,11 @@ def main(cfg):
 
         if dist.get_rank() == 0:
             fields = ["EXP_NAME", "PSNR", "LPIPS", "SSIM", "MS_SSIM"]
+            write_header = not os.path.exists(res_file_path) or os.path.getsize(res_file_path) == 0
             with open(res_file_path, "a") as csvfile:
                 writer = csv.DictWriter(csvfile, fieldnames=fields)
+                if write_header:
+                    writer.writeheader()
                 writer.writerow(res_dict)
 
     logger.info("Done.")

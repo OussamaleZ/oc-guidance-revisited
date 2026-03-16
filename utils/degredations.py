@@ -860,10 +860,37 @@ def _generate_masks(n, c, h, w, device, prob=0.9):
     return mask_b.view(n, -1).to(device)
 
 
+def _generate_box_masks(n, c, h, w, device, mask_frac=0.9):
+    """Generate n box masks each covering mask_frac of pixels at a random position.
+
+    All boxes have the same size (box_h x box_w, chosen so box_h*box_w /
+    h*w == mask_frac) but each of the n masks has an independently sampled
+    top-left corner, so every image sees a different masked region.
+    """
+    box_h = round(h * mask_frac ** 0.5)
+    box_w = round(w * mask_frac ** 0.5)
+
+    masks = torch.ones(n, 1, h, w)
+    for i in range(n):
+        y0 = np.random.randint(0, h - box_h + 1)
+        x0 = np.random.randint(0, w - box_w + 1)
+        masks[i, :, y0:y0 + box_h, x0:x0 + box_w] = 0
+    masks = masks.repeat(1, c, 1, 1)
+    return masks.view(n, -1).to(device)
+
+
 def build_one_degredation_model(cfg, h, w, c, deg: str):
     device = torch.device("cuda")
     if deg == "deno":
         H = Denoising(c, w, device)
+    elif "large_inp" in deg:
+        # center-box mask covering mask_frac of the image (default 90%)
+        mask_frac = cfg.deg.get("mask_frac", 0.9)
+        mask_count = cfg.deg.get("mask_count", 1000)
+        print(f"Generating box masks with frac {mask_frac} and count {mask_count}")
+        m = _generate_box_masks(mask_count, c, h, w, device, mask_frac)
+        print(m.shape)
+        H = Inpainting(c, w, m, device)
     elif "inp" in deg:
         # generate a random mask for random inpainting
         if "random" in deg:
