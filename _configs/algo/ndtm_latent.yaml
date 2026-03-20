@@ -1,0 +1,28 @@
+name: "ndtm_latent"
+is_conditional: True
+denoise: False
+sigma_y: 0.0
+eta: 0.0
+u_lr: 0.5 #needs tuning
+u_lr_scheduler: "linear" #const or linear
+M: 3 #num opt steps for u
+sdedit: False #for ddim
+w_terminal: 1.0
+w_control: zero #or ddim or ddpm
+w_score: zero #reddiff_<func> or ddim or ddpm
+init_xT: "random"
+init_control: "zero" # Options: zero, random, causal-zero, causal-random
+plot_u: False
+loss_type: "proxy" # "proxy" (paper's upper bound) or "direct" (actual KL, corrected eq 16)
+log_jvp: True
+n_jacobian_probes: 20
+latent_optimizer: "adam"  # "adam" or "lbfgs"
+n_skip_levels: 0  # number of top skip connections to also optimize (0 = bottleneck only)
+aux_loss_blocks: []  # decoder block indices for auxiliary losses (e.g. [1, 3, 5] for 16x16, 32x32, 64x64)
+aux_loss_weight: 1.0  # weight for auxiliary losses
+grad_amplify: 1.0  # gradient amplification factor at bottleneck
+
+
+combine_fn:
+  name: "additive" #possible values: additive, elementwise, etc.
+  gamma_t: 1.0 #u_t strength

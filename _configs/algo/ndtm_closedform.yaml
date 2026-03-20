@@ -1,0 +1,20 @@
+name: "ndtm_closedform"
+is_conditional: True
+denoise: False
+sigma_y: 0.0
+eta: 0.0
+# No inner optimization loop — these are unused but needed for config compat
+u_lr: 0.01
+u_lr_scheduler: "linear"
+M: 0
+w_terminal: 1.0
+w_control: zero
+w_score: zero
+lam: 0.0
+init_xT: "guided"
+init_control: "zero"
+plot_u: False
+sdedit: False
+combine_fn:
+  name: "additive"
+  gamma_t: 4.0

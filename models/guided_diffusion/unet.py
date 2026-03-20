@@ -651,13 +651,6 @@ class UNetModel(nn.Module):
         emb = self.time_embed(timestep_embedding(timesteps, self.model_channels))
 
         if self.num_classes is not None:
-            
-            # print('************************')
-            # print('y.shape', y.shape)
-            # print('x.shape', x.shape)
-            # print('************************')
-            #import pdb; pdb.set_trace()
-            
             assert y.shape == (x.shape[0],)
             emb = emb + self.label_emb(y)
 
@@ -670,6 +663,69 @@ class UNetModel(nn.Module):
             h = th.cat([h, hs.pop()], dim=1)
             h = module(h, emb)
         h = h.type(x.dtype)
+        return self.out(h)
+
+    def encode(self, x, timesteps, y=None):
+        """Encoder pass: input_blocks + middle_block. Returns bottleneck h and skip list."""
+        assert (y is not None) == (self.num_classes is not None)
+        emb = self.time_embed(timestep_embedding(timesteps, self.model_channels))
+        if self.num_classes is not None:
+            assert y.shape == (x.shape[0],)
+            emb = emb + self.label_emb(y)
+        h = x.type(self.dtype)
+        hs = []
+        for module in self.input_blocks:
+            h = module(h, emb)
+            hs.append(h)
+        h = self.middle_block(h, emb)
+        return h, hs, emb
+
+    def decode(self, h, hs, emb, x_dtype=None):
+        """Decoder pass: output_blocks + final conv. Takes bottleneck h and skip list."""
+        for module in self.output_blocks:
+            h = th.cat([h, hs.pop()], dim=1)
+            h = module(h, emb)
+        if x_dtype is not None:
+            h = h.type(x_dtype)
+        return self.out(h)
+
+    def decode_with_intermediates(self, h, hs, emb, tap_blocks=None, x_dtype=None):
+        """Decoder pass returning intermediate features at specified blocks.
+
+        Args:
+            tap_blocks: list of block indices (0-based) after which to capture features.
+        Returns:
+            final output, dict of {block_idx: intermediate_features}
+        """
+        if tap_blocks is None:
+            tap_blocks = []
+        tap_set = set(tap_blocks)
+        intermediates = {}
+        for i, module in enumerate(self.output_blocks):
+            h = th.cat([h, hs.pop()], dim=1)
+            h = module(h, emb)
+            if i in tap_set:
+                intermediates[i] = h
+        if x_dtype is not None:
+            h = h.type(x_dtype)
+        return self.out(h), intermediates
+
+    def decode_with_skip_control(self, h, hs, emb, skip_controls=None, x_dtype=None):
+        """Decoder with additive perturbations on skip connections.
+
+        skip_controls: list of tensors matching hs (from last to first, i.e.
+        skip_controls[i] is added to hs[-(i+1)] before concatenation).
+        If None or empty, equivalent to decode().
+        """
+        n_blocks = len(self.output_blocks)
+        for i, module in enumerate(self.output_blocks):
+            skip = hs.pop()
+            if skip_controls is not None and i < len(skip_controls) and skip_controls[i] is not None:
+                skip = skip + skip_controls[i]
+            h = th.cat([h, skip], dim=1)
+            h = module(h, emb)
+        if x_dtype is not None:
+            h = h.type(x_dtype)
         return self.out(h)
 
 

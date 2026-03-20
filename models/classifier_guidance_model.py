@@ -25,9 +25,36 @@ class ClassifierGuidanceModel:
             alpha_t = self.diffusion.alpha(t).view(-1, 1, 1, 1)
             et = self.model(xt, t, y)[:, :3]
             et = et - (1 - alpha_t).sqrt() * self.cond_fn(xt, y, t, scale=scale)
-        # x0_pred = self.diffusion.predict_x_from_eps(xt, et, t)
-        # return et, x0_pred
         return et
+
+    def _get_raw_model(self):
+        """Unwrap DistributedDataParallel if needed."""
+        m = self.model
+        if hasattr(m, "module"):
+            m = m.module
+        return m
+
+    def encode(self, xt, y, t):
+        """Encode xt to bottleneck features."""
+        y = y if self.cfg.model.class_cond else None
+        return self._get_raw_model().encode(xt, t, y)
+
+    def decode(self, h, hs, emb, x_dtype=None):
+        """Decode bottleneck features to noise prediction."""
+        return self._get_raw_model().decode(h, hs, emb, x_dtype)[:, :3]
+
+    def decode_with_intermediates(self, h, hs, emb, tap_blocks=None, x_dtype=None):
+        """Decode returning intermediate features at specified blocks."""
+        out, intermediates = self._get_raw_model().decode_with_intermediates(
+            h, hs, emb, tap_blocks, x_dtype
+        )
+        return out[:, :3], intermediates
+
+    def decode_with_skip_control(self, h, hs, emb, skip_controls=None, x_dtype=None):
+        """Decode with additive perturbations on skip connections."""
+        return self._get_raw_model().decode_with_skip_control(
+            h, hs, emb, skip_controls, x_dtype
+        )[:, :3]
 
     def cond_fn(self, xt, y, t, scale=1.0):
         with torch.enable_grad():

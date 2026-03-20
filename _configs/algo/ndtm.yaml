@@ -13,6 +13,9 @@ w_score: none #reddiff_<func> or ddim or ddpm
 init_xT: "random"
 init_control: "zero" # Options: zero, random, causal-zero, causal-random
 plot_u: False
+loss_type: "proxy" # "proxy" (paper's upper bound) or "direct" (actual KL, corrected eq 16)
+log_jvp: True
+n_jacobian_probes: 20
 
 
 combine_fn:

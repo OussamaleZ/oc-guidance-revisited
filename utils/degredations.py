@@ -860,10 +860,26 @@ def _generate_masks(n, c, h, w, device, prob=0.9):
     return mask_b.view(n, -1).to(device)
 
 
+def _generate_square_masks(n, c, h, w, device, square_size=128):
+    mask = torch.ones(1, c, h, w)
+    top = (h - square_size) // 2
+    left = (w - square_size) // 2
+    mask[:, :, top:top + square_size, left:left + square_size] = 0
+    mask = mask.repeat(n, 1, 1, 1)
+    return mask.view(n, -1).to(device)
+
+
 def build_one_degredation_model(cfg, h, w, c, deg: str):
     device = torch.device("cuda")
     if deg == "deno":
         H = Denoising(c, w, device)
+    elif "in2_square" in deg:
+        square_size = cfg.deg.square_size
+        mask_count = cfg.deg.mask_count
+        print(f"Generating square masks with size {square_size}x{square_size}")
+        m = _generate_square_masks(mask_count, c, h, w, device, square_size)
+        print(m.shape)
+        H = Inpainting2(c, w, m, device)
     elif "inp" in deg:
         # generate a random mask for random inpainting
         if "random" in deg:

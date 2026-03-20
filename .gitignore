@@ -8,6 +8,11 @@ dist/
 
 src/
 
+# Data, checkpoints, experiment results
+data/
+ckpts/
+*.log
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

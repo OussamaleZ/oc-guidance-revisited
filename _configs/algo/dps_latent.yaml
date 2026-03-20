@@ -1,0 +1,10 @@
+name: "dps_latent"
+awd: True
+cond_awd: False
+grad_term_weight: 1.0
+sigma_y: 0.0
+eta: 0.0
+mcg: False
+original: True
+lr: 0.25
+is_conditional: True

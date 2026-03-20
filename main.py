@@ -83,10 +83,10 @@ def main(cfg):
         H = algo.H
 
     # Set up metrics
-    psnr = torchmetrics.image.PeakSignalNoiseRatio()
+    psnr = torchmetrics.image.PeakSignalNoiseRatio(data_range=2.0)  # images are in [-1, 1]
     lpips = torchmetrics.image.lpip.LearnedPerceptualImagePatchSimilarity()
-    ssim = torchmetrics.image.StructuralSimilarityIndexMeasure()
-    ms_ssim = torchmetrics.image.MultiScaleStructuralSimilarityIndexMeasure()
+    ssim = torchmetrics.image.StructuralSimilarityIndexMeasure(data_range=2.0)
+    ms_ssim = torchmetrics.image.MultiScaleStructuralSimilarityIndexMeasure(data_range=2.0)
 
     start_time = time.time()
     for it, (x, y, info) in enumerate(loader):

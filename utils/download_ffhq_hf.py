@@ -68,7 +68,7 @@ def main(lmdb_path: str, split: str, png_dir: str | None, num_proc: int) -> None
     # Use a temp dir for PNGs if the caller doesn't want to keep them
     tmp_dir = None
     if png_dir is None:
-        tmp_dir = tempfile.mkdtemp(prefix="ffhq_pngs_", dir="/Data")
+        tmp_dir = tempfile.mkdtemp(prefix="ffhq_pngs_")
         png_dir = tmp_dir
 
     try:

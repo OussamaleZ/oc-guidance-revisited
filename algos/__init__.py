@@ -17,6 +17,7 @@ from .reddiff_parallel import REDDIFF_PARALLEL
 from .sds import SDS
 from .sds_var import SDS_VAR
 from .ndtm_blind import NDTM_BLIND
+from .ndtm_closedform import NDTM_ClosedForm
 from .dmplug_blind import DMPlug_Blind
 
 
