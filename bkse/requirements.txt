@@ -5,5 +5,5 @@ opencv-python
 numpy
 lmdb
 tqdm
-tensorboard >= 1.15.0
+tensorboard >= 2.20.0
 ninja
